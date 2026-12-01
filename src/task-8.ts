@@ -1,17 +1,21 @@
-import axios from "axios";
-
-interface Post {
+type Post = {
   id: number;
   title: string;
   body: string;
-}
+};
 
 async function fetchPosts(): Promise<Post[]> {
-  const response = await axios.get<Post[]>(
-    "https://jsonplaceholder.typicode.com/posts",
+  const res = await fetch(
+    "https://jsonplaceholder.typicode.com/posts"
   );
 
-  return response.data;
+  if (!res.ok) {
+    throw new Error("Failed to fetch posts");
+  }
+
+  const posts: Post[] = await res.json();
+
+  return posts;
 }
 
 fetchPosts().then((posts) => {
